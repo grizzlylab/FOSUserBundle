@@ -65,7 +65,7 @@ abstract class User implements UserInterface, GroupableInterface
      *
      * @var string
      */
-    protected $password;
+    protected ?string $password = null;
 
     /**
      * Plain password. Used for model validation. Must not be persisted.
@@ -240,7 +240,7 @@ abstract class User implements UserInterface, GroupableInterface
     /**
      * {@inheritdoc}
      */
-    public function getPassword()
+    public function getPassword(): ?string
     {
         return $this->password;
     }
@@ -409,7 +409,7 @@ abstract class User implements UserInterface, GroupableInterface
     /**
      * {@inheritdoc}
      */
-    public function setPassword($password)
+    public function setPassword(?string $password): self
     {
         $this->password = $password;
 

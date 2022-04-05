@@ -112,12 +112,8 @@ interface FosUserInterface extends \Serializable
 
     /**
      * Sets the hashed password.
-     *
-     * @param string $password
-     *
-     * @return static
      */
-    public function setPassword($password);
+    public function setPassword(?string $password);
 
     /**
      * Tells if the the given user has the super admin role.
