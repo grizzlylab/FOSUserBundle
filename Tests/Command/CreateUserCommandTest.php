@@ -59,7 +59,8 @@ class CreateUserCommandTest extends TestCase
         $application->getHelperSet()->set($helper, 'question');
 
         $commandTester = $this->createCommandTester(
-            $this->getManipulator('user', 'pass', 'email', true, false), $application
+            $this->getManipulator('user', 'pass', 'email', true, false),
+            $application
         );
         $exitCode = $commandTester->execute([], [
             'decorated' => false,

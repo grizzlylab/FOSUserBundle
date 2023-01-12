@@ -55,10 +55,12 @@ class LoginManager implements LoginManagerInterface
     /**
      * LoginManager constructor.
      */
-    public function __construct(TokenStorageInterface $tokenStorage, UserCheckerInterface $userChecker,
-                                SessionAuthenticationStrategyInterface $sessionStrategy,
-                                RequestStack $requestStack,
-                                RememberMeServicesInterface $rememberMeService = null
+    public function __construct(
+        TokenStorageInterface $tokenStorage,
+        UserCheckerInterface $userChecker,
+        SessionAuthenticationStrategyInterface $sessionStrategy,
+        RequestStack $requestStack,
+        RememberMeServicesInterface $rememberMeService = null
     ) {
         $this->tokenStorage = $tokenStorage;
         $this->userChecker = $userChecker;
