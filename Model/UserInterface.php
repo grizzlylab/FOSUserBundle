@@ -17,11 +17,11 @@ use Symfony\Component\Security\Core\User\UserInterface as BaseUserInterface;
 /**
  * @internal Only for back compatibility. Remove / merge when dropping support for Symfony 4
  */
-interface FosUserInterface extends \Serializable
+interface FosUserInterface
 {
-    const ROLE_DEFAULT = 'ROLE_USER';
+    public const ROLE_DEFAULT = 'ROLE_USER';
 
-    const ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
+    public const ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
 
     /**
      * Returns the user unique id.
