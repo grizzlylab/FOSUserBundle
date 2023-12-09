@@ -14,7 +14,6 @@ namespace FOS\UserBundle\Doctrine;
 use Doctrine\Common\EventSubscriber;
 use Doctrine\ODM\MongoDB\DocumentManager;
 use Doctrine\ORM\EntityManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
 use FOS\UserBundle\Model\UserInterface;
 use FOS\UserBundle\Util\CanonicalFieldsUpdater;
@@ -83,7 +82,7 @@ class UserListener implements EventSubscriber
     /**
      * Recomputes change set for Doctrine implementations not doing it automatically after the event.
      */
-    private function recomputeChangeSet(EntityManagerInterface $om, UserInterface $user)
+    private function recomputeChangeSet(EntityManager|DocumentManager $om, UserInterface $user)
     {
         $meta = $om->getClassMetadata(get_class($user));
 
